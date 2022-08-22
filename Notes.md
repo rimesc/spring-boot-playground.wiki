@@ -1,13 +1,11 @@
-# Notes
+# Using the Validation API with Spring Web MVC
 
-## Using the Validation API with Spring Web MVC
-
-### Problem
+## Problem
 A situation commonly encountered when designing a CRUD REST API is that different operations require slightly different representations of the same entity.  For example, many of the entity's properties might be required on the request body for creating the entity, but optional when updating an existing entity; the ID may be required on the response to a read request but not allowed on the request body when creating or updating the entity.
 
 One approach is to use different classes (possibly with inheritance or composition relationships) to represent the different request and response bodies.  While this has its benefits, it can result in a proliferation of classes representing the same type of entity in different contexts.
 
-### Solution
+## Solution
 
 Validation annotations — such as `@Null` and `@NotNull` — can be assigned to different groups to control the validation performed in different contexts.  For example, it's possible to create validation groups for creating, reading and updating entities (deleting typically doesn't require a representation of the entity):
 
